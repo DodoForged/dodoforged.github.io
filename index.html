@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DodoForged ARK cluster</title>
-<meta name="claude:search" content="Website for DodoForged, a 10x PvP no-wipe ARK: Survival Ascended server cluster starting on The Island. Visitors read how to join, the server rates and settings, base protection, rules, the points shop and ranks, and find the Discord. It looks like a game server landing page with an illustrated island at sunset, the DodoForged crest of a dodo in flak armor with a sniper rifle and drakeling, dark purple and gold.">
+<meta name="claude:search" content="Website for DodoForged, a 10x PvP no-wipe ARK: Survival Ascended server cluster starting on The Island. Visitors read how to join, the server rates and settings, base protection, rules, the points shop and ranks, and join the Discord by button or QR code. It looks like a game server landing page with an illustrated island at sunset, the DodoForged crest of a dodo in flak armor with a sniper rifle and drakeling, dark purple and gold.">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +42,9 @@ nav b span{color:var(--acc)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:#1d0e02}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.qr{margin:20px 0 16px;display:inline-flex;flex-direction:column;align-items:center;gap:8px}
+.qr img{display:block;width:200px;height:200px;padding:10px;background:#fff;border-radius:14px;border:3px solid #1d0e02}
+.qr figcaption{font-size:.9rem;font-weight:700;color:#1d0e02}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
 .big div{background:var(--bg2);padding:18px}
 .big strong{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--acc);line-height:1}
@@ -99,7 +102,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       </ul>
       <div class="btns">
         <a class="btn" href="#join">How to join</a>
-        <a class="btn ghost" href="#discord">Join the Discord</a>
+        <a class="btn ghost" href="https://discord.gg/Ha4ufmyX83" target="_blank" rel="noopener">Join the Discord</a>
       </div>
     </div>
     <div class="art">
@@ -324,7 +327,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <div class="wrap">
     <h2>Join the Discord</h2>
     <p>Announcements, tribe recruiting, support tickets and the full rules live in the DodoForged Discord.</p>
-    <div class="btns"><a class="btn ghost" href="#discord" style="color:#1d0e02;border-color:#1d0e02">Invite link coming soon</a></div>
+    <figure class="qr">
+      <img src="discord-qr.png" width="200" height="200" alt="QR code for the DodoForged Discord invite">
+      <figcaption>Scan with your phone camera</figcaption>
+    </figure>
+    <div class="btns"><a class="btn ghost" href="https://discord.gg/Ha4ufmyX83" target="_blank" rel="noopener" style="color:#1d0e02;border-color:#1d0e02">Join the Discord</a></div>
   </div>
 </section>
 
