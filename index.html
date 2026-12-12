@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DodoForged ARK cluster</title>
+<meta name="claude:search" content="Website for DodoForged, a 10x PvP no-wipe ARK: Survival Ascended server cluster starting on The Island. Visitors read how to join, the server rates and settings, base protection, rules, the points shop and ranks, and find the Discord. It looks like a game server landing page with an illustrated island at sunset, the DodoForged crest of a dodo in flak armor with a sniper rifle and drakeling, dark purple and gold.">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e0f33;--bg2:#271544;--panel:#331c58;--ink:#f4effa;--mute:#c6b8dc;--acc:#f6b632;--sea:#9b6bdc;--line:#46307a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.orange{background:var(--acc);color:#1d0e02}
+.orange a{color:#1d0e02}
+nav{position:sticky;top:0;z-index:5;background:rgba(30,15,51,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav b img{vertical-align:-8px;margin-right:8px}nav b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px;white-space:nowrap}
+nav b span{color:var(--acc)}
+.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+.scroll a:hover{background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.art{position:relative}.art svg{width:100%;height:auto;display:block;border-radius:18px}.art img{position:absolute;left:50%;top:50%;width:64%;max-width:none;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 18px rgba(10,4,20,.6))}
+.lede{font-size:18px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:#1d0e02}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.big div{background:var(--bg2);padding:18px}
+.big strong{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--acc);line-height:1}
+.big span{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-top:8px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1d0e02;color:var(--acc);font-family:"Archivo Black",sans-serif;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(18px,3vw,36px)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:6px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.bars i{display:block;height:28px;border-radius:6px;background:var(--sea);color:#140826;font-style:normal;font-weight:700;padding:3px 10px;white-space:nowrap}
+.note{color:var(--mute);font-size:14px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:15px}
+td:last-child,th:last-child{text-align:right}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--acc);color:#1d0e02;margin-left:6px;vertical-align:2px}
+.tag.soon{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.rank.top{border-color:var(--acc)}
+.rank strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:40px;color:var(--acc);display:block;line-height:1}
+.rule{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin-bottom:16px}
+.rule.ph{border-left-color:var(--line);color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1}nav .wrap{flex-wrap:wrap;gap:4px}.scroll{margin-left:0;width:100%}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="wrap">
+    <b><img src="logo-64.png" alt="" width="32" height="32">Dodo<span>Forged</span></b>
+    <div class="scroll">
+      <a href="#join">Join</a>
+      <a href="#settings">Settings</a>
+      <a href="#protection">Protection</a>
+      <a href="#rules">Rules</a>
+      <a href="#shop">Shop and ranks</a>
+      <a href="#discord">Discord</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>DodoForged Island 10x PvP, no wipes</h1>
+      <p class="lede">A PvP cluster for ARK: Survival Ascended, built so your tribe can grind, raid and keep what it forges. The Island is live now, with more maps joining the cluster later.</p>
+      <ul class="chips">
+        <li>10x rates</li><li>PvP</li><li>No wipes</li><li>70 players</li><li>BattlEye on</li><li>No password</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="#join">How to join</a>
+        <a class="btn ghost" href="#discord">Join the Discord</a>
+      </div>
+    </div>
+    <div class="art">
+    <svg viewBox="0 0 800 520" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1150"/><stop offset="1" stop-color="#ff9447"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b55c4"/><stop offset="1" stop-color="#1e0f33"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6466"/><stop offset="1" stop-color="#22292a"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f6b632" stop-opacity=".55"/><stop offset="1" stop-color="#f6b632" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="520" fill="url(#sky)"/>
+      <circle cx="590" cy="318" r="74" fill="#ffd98a" opacity=".85"/>
+      <g fill="#e2d6f2" opacity=".35"><circle cx="452" cy="120" r="26"/><circle cx="478" cy="92" r="32"/><circle cx="512" cy="66" r="38"/><circle cx="556" cy="48" r="30"/></g>
+      <path d="M300 340 C360 300 400 210 436 160 L470 162 C500 210 560 300 650 340 Z" fill="#5b3f8c"/>
+      <path d="M453 161 C490 220 540 300 650 340 L470 340 C470 270 462 210 453 161 Z" fill="#45306e"/>
+      <ellipse cx="453" cy="160" rx="22" ry="7" fill="#f6b632"/>
+      <path d="M445 162 C440 190 436 215 428 240" stroke="#f6b632" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path d="M560 300 C620 290 700 300 800 318 L800 340 L540 340 Z" fill="#6a4f9a"/>
+      <rect y="336" width="800" height="184" fill="url(#sea)"/>
+      <g stroke="#ffd98a" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M560 360h60"/><path d="M548 378h90"/><path d="M570 398h48"/></g>
+      <path d="M0 400 C90 380 200 372 330 384 C420 392 480 410 520 440 C560 470 560 520 560 520 L0 520 Z" fill="#2b1a49"/>
+      <path d="M0 440 C120 420 260 420 380 440 C450 452 500 480 520 520 L0 520 Z" fill="#1e0f33"/>
+      <ellipse cx="300" cy="468" rx="150" ry="16" fill="#120822" opacity=".7"/>
+      <g>
+        <path d="M110 410 C116 340 128 280 150 232" stroke="#6b4a2c" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M150 232 C120 222 92 232 70 256 C98 244 124 244 150 236Z M150 232 C178 214 210 214 236 232 C206 228 178 232 150 238Z M150 232 C140 200 118 184 92 182 C120 196 136 214 148 236Z M150 232 C170 200 196 190 222 192 C196 204 176 218 152 238Z" fill="#2f8a52"/>
+        <path d="M60 420 C62 370 70 330 84 300" stroke="#5a3d24" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M84 300 C62 292 42 300 26 318 C48 310 66 308 84 304Z M84 300 C104 288 126 288 146 302 C124 298 104 300 84 306Z M84 300 C78 276 62 264 42 262 C62 274 74 288 82 304Z" fill="#256f43"/>
+      </g>
+      </svg>
+    <img src="crest.png" alt="DodoForged crest: a dodo in flak armor with a fabricated sniper rifle and a drakeling on its shoulder, in front of crossed forge hammers">
+    </div>
+  </div>
+</header>
+
+<section class="band orange" id="join">
+  <div class="wrap">
+    <h2>How to join</h2>
+    <ol class="steps">
+      <li><h3>Open ARK: Survival Ascended</h3><p>Choose Join Game, then the Unofficial tab.</p></li>
+      <li><h3>Search DodoForged</h3><p>Look for DodoForged Island 10x PVP No Wipe. There's no password.</p></li>
+      <li><h3>Let the mods load</h3><p>The server's mods download on their own the first time you join.</p></li>
+      <li><h3>Claim your kits</h3><p>Press F1 in game to open the shop and grab your free starter kits.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="settings">
+  <div class="wrap">
+    <h2>Server settings</h2>
+    <div class="big">
+      <div><strong>10x</strong><span>Server rates</span></div>
+      <div><strong>2x</strong><span>Crafting speed</span></div>
+      <div><strong>2,500</strong><span>Stacks on 173 common items</span></div>
+      <div><strong>50 to 150</strong><span>Wild dino levels, spread evenly</span></div>
+      <div><strong>1/3</strong><span>Food and water drain</span></div>
+    </div>
+    <div class="grid" style="margin-top:clamp(28px,4vw,48px)">
+      <div>
+        <h3>Points per level</h3>
+        <div class="bars">
+          <div><span>Health</span><i style="width:25%">+25</i></div>
+          <div><span>Stamina</span><i style="width:20%">+20</i></div>
+          <div><span>Food</span><i style="width:15%">+15</i></div>
+          <div><span>Water</span><i style="width:15%">+15</i></div>
+          <div><span>Weight</span><i style="width:100%">+100</i></div>
+          <div><span>Melee</span><i style="width:15%">+15%</i></div>
+          <div><span>Fortitude</span><i style="width:10%">+10</i></div>
+          <div><span>Crafting</span><i style="width:15%">+15%</i></div>
+        </div>
+      </div>
+      <div>
+        <h3>Stat caps</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Stat</th><th>Max points</th><th>Max value</th></tr></thead>
+          <tbody>
+            <tr><td>Health</td><td>28</td><td>800</td></tr>
+            <tr><td>Melee</td><td>27</td><td>505%</td></tr>
+            <tr><td>Weight</td><td>49</td><td>5,000</td></tr>
+            <tr><td>Fortitude</td><td>30</td><td>300</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Every other stat has no cap.</p>
+      </div>
+      <div>
+        <h3>Engrams and crafting</h3>
+        <ul class="plain">
+          <li>Default engram points, 3,494 by level 105</li>
+          <li>Most engrams unlock on their own at their level</li>
+          <li>Mindwipe Tonics have no cooldown, so respec as often as you like</li>
+          <li>Building+ structures are in</li>
+          <li>Cheap crafts: Spyglass 15 fiber, Mindwipe 200 mejoberries, Cryogun 1 fiber</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap grid">
+    <div>
+      <h3>Cryopods</h3>
+      <ul class="plain">
+        <li>Pelayori Cryo Storage pods replace vanilla cryopods</li>
+        <li>No cryofridge needed and no cryo sickness</li>
+        <li>Cryogun has a 10 second cooldown</li>
+      </ul>
+    </div>
+    <div>
+      <h3>White drops pay out</h3>
+      <ul class="plain">
+        <li>1 to 5 different artifacts, from every map in the cluster</li>
+        <li>1 to 5 trophy stacks, 15 to 25 of each, like Spino sails and Theri claws</li>
+        <li>The normal loot on top</li>
+      </ul>
+      <p class="note">Beaver dams have their own custom loot.</p>
+    </div>
+    <div>
+      <h3>Creatures and spawns</h3>
+      <ul class="plain">
+        <li>Maeguanas spawn in the Redwoods</li>
+        <li>More Castoroides in the rivers and Redwoods</li>
+        <li>No wild Ichthyornis, Pelagornis, eels, Oasisaurs, Titanosaurs or Kaiju bosses</li>
+        <li>Bosses are 30% tougher</li>
+        <li>Astrocetus and Achatina can't be bred</li>
+        <li>Wild dino wipes at 3 AM and 3 PM Central every day</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Structures</h3>
+      <ul class="plain">
+        <li>Decay at 0.625x, so metal lasts about 10 days unvisited</li>
+        <li>Tames decay at the normal rate</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="protection">
+  <div class="wrap">
+    <h2>Base protection</h2>
+    <p class="lede">Lethal Protection keeps your base safe while your tribe is offline, and gives new players a head start.</p>
+    <div class="big">
+      <div><strong>7 days</strong><span>New player protection, starting after launch week</span></div>
+      <div><strong>Offline</strong><span>Raid protection shield while your whole tribe is offline</span></div>
+      <div><strong>Caves OK</strong><span>Shields work in caves, with weaker protection</span></div>
+      <div><strong>10</strong><span>Structures a tribe needs before placing a shield</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="rules">
+  <div class="wrap">
+    <h2>Rules</h2>
+    <div class="grid">
+      <div>
+        <h3>Building</h3>
+        <div class="rule"><strong>2 bases per tribe.</strong> Enforced through player reports and strikes.</div>
+        <div class="rule"><strong>Base spam up to 50 foundations</strong> out from your shield.</div>
+        <div class="rule"><strong>Turret towers up to 50 more</strong> foundations past that.</div>
+        <div class="rule"><strong>Outposts up to 9x9</strong> with 25 turrets.</div>
+      </div>
+      <div>
+        <h3>PvP and conduct</h3>
+        <div class="rule ph"><strong>Raiding and offline rules</strong> <span class="tag soon">Being written</span></div>
+        <div class="rule ph"><strong>Cheating, exploits and meshing</strong> <span class="tag soon">Being written</span></div>
+        <div class="rule ph"><strong>Chat and toxicity</strong> <span class="tag soon">Being written</span></div>
+        <div class="rule ph"><strong>Strikes and bans</strong> <span class="tag soon">Being written</span></div>
+      </div>
+    </div>
+    <p class="note">The full rules will be posted here and in the Discord before launch.</p>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <h2>Shop and ranks</h2>
+    <p class="lede">You earn points every 15 minutes you're online. Spend them in the F1 shop.</p>
+    <div class="ranks">
+      <div class="rank"><h3>Dodo</h3><strong>20</strong><p>points every 15 minutes. Everyone starts here, free.</p></div>
+      <div class="rank"><h3>Journeyman Dodo <span class="tag soon">Coming</span></h3><strong>50</strong><p>points every 15 minutes. $12.</p></div>
+      <div class="rank top"><h3>Ascendant Dodo <span class="tag soon">Coming</span></h3><strong>120</strong><p>points every 15 minutes. $25.</p></div>
+    </div>
+    <p class="note">Paid ranks will be sold through Tebex once the store opens. Ranks and points carry across every map in the cluster.</p>
+    <div class="grid" style="margin-top:clamp(24px,4vw,40px)">
+      <div>
+        <h3>Shop items</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Item</th><th>Points</th></tr></thead>
+          <tbody>
+            <tr><td>5 cryopods</td><td>50</td></tr>
+            <tr><td>1,000 oil</td><td>500</td></tr>
+            <tr><td>1,000 crystal</td><td>500</td></tr>
+            <tr><td>1,000 silica pearls</td><td>750</td></tr>
+            <tr><td>1,000 organic polymer</td><td>750</td></tr>
+            <tr><td>1,000 metal ingots</td><td>750</td></tr>
+            <tr><td>500 black pearls</td><td>1,000</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Kits</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Kit</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Flak Gear Kit</td><td>3 free, then 50</td></tr>
+            <tr><td>Metal Base Starter Kit</td><td>2 free</td></tr>
+            <tr><td>Maeguana with Saddle</td><td>3 free</td></tr>
+            <tr><td>Basic Taming Kit</td><td>2 free</td></tr>
+            <tr><td>Advanced Taming Kit</td><td>1 free, then 100</td></tr>
+            <tr><td>Basic Kibble Kit</td><td>150</td></tr>
+            <tr><td>Advanced Kibble Kit</td><td>250</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <p style="margin-top:24px"><strong>Dino shop</strong> <span class="tag soon">Coming</span> Breedable and cloner dinos, released on a schedule after launch week.</p>
+  </div>
+</section>
+
+<section class="band orange" id="discord">
+  <div class="wrap">
+    <h2>Join the Discord</h2>
+    <p>Announcements, tribe recruiting, support tickets and the full rules live in the DodoForged Discord.</p>
+    <div class="btns"><a class="btn ghost" href="#discord" style="color:#1d0e02;border-color:#1d0e02">Invite link coming soon</a></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>DodoForged is a community server and isn't affiliated with Studio Wildcard or Snail Games.</p>
+  </div>
+</footer>
+
+</body>
+</html>
