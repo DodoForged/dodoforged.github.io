@@ -65,6 +65,7 @@ th{color:var(--mute);font-weight:600;font-size:15px}
 td:last-child,th:last-child{text-align:right}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--acc);color:#1d0e02;margin-left:6px;vertical-align:2px}
 .beta{display:block;margin:0 0 18px;padding:12px 16px;border-radius:12px;background:var(--acc);color:#1d0e02;font-weight:600;line-height:1.45}.beta strong{font-family:"Archivo Black",sans-serif;font-weight:400;margin-right:6px}
+.band.orange code{background:#1d0e02;color:var(--acc);padding:1px 7px;border-radius:6px;font-size:.95em}.logs{margin-top:28px;columns:2 260px;column-gap:32px}
 .tag.soon{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .rank{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -86,6 +87,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <a href="#join">Join</a>
       <a href="#settings">Settings</a>
       <a href="#protection">Protection</a>
+      <a href="#tribelogs">Tribe logs</a>
       <a href="#rules">Rules</a>
       <a href="#shop">Shop and ranks</a>
       <a href="#discord">Discord</a>
@@ -258,6 +260,30 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <div><strong>30</strong><span>Foundations the shield reaches out from its center</span></div>
       <div><strong>Caves OK</strong><span>Shields work in caves, with weaker protection</span></div>
       <div><strong>10</strong><span>Structures a tribe needs before placing a shield</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band orange" id="tribelogs">
+  <div class="wrap">
+    <h2>Tribe logs in your own Discord</h2>
+    <p class="lede">Send your tribe's log to a channel in your own Discord server. It's free, takes a minute, and only the tribe owner can set it up. Each tribe can link one channel.</p>
+    <ol class="steps">
+      <li><h3>Make a webhook</h3><p>In your Discord channel, open Settings, then Integrations, then Webhooks. Choose New Webhook and copy its link.</p></li>
+      <li><h3>Link it in game</h3><p>In game chat, type <code>/webhook</code> and paste the link after it.</p></li>
+      <li><h3>On console?</h3><p>Paste the link into an unlisted Pastebin, then type <code>/webhookpaste</code> and the paste's code.</p></li>
+      <li><h3>Check it worked</h3><p>A success message shows in game chat and in your Discord channel. To unlink, type <code>/remove</code>.</p></li>
+    </ol>
+    <div class="logs">
+      <h3>What your channel gets</h3>
+      <ul class="plain">
+        <li>Kills and destroyed structures</li>
+        <li>Tames and claims</li>
+        <li>Members joining or leaving, and rank changes</li>
+        <li>Logins</li>
+        <li>Offline raid protection messages</li>
+        <li>An @here ping when something of yours dies or is destroyed</li>
+      </ul>
     </div>
   </div>
 </section>
