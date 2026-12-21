@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DodoForged ARK cluster</title>
-<meta name="claude:search" content="Website for DodoForged, a 10x PvP no-wipe ARK: Survival Ascended server cluster starting on The Island. Visitors read how to join, the server rates and settings, base protection, rules, the points shop and ranks, and join the Discord by button or QR code. It looks like a game server landing page with an illustrated island at sunset, the DodoForged crest of a dodo in flak armor with a sniper rifle and drakeling, dark purple and gold.">
+<meta name="claude:search" content="Website for DodoForged, a 10x PvP no-wipe ARK: Survival Ascended server cluster with The Island, Astraeos, Ragnarok, Genesis: Part 1 and Extinction open now and more maps coming later. Visitors read how to join, the server rates and settings, base protection, rules, the points shop and ranks, and join the Discord by button or QR code. It looks like a game server landing page with an illustrated island at sunset, the DodoForged crest of a dodo in flak armor with a sniper rifle and drakeling, dark purple and gold.">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +39,12 @@ nav b span{color:var(--acc)}
 .lede{font-size:18px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .chips li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.maps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.maps li{border-radius:10px;padding:7px 14px;font-weight:700;font-size:15px}
+.maps.live li{background:var(--acc);color:#1d0e02}
+.maps.live li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 2px #1d0e02}
+.maps.later li{background:transparent;color:var(--mute);border:1px dashed var(--line);font-weight:600}
+.maplabel{margin:0 0 8px;font-weight:700;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:#1d0e02}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
@@ -101,10 +107,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <div class="wrap hero">
     <div>
       <p class="beta"><strong>Now in beta testing.</strong> Come play and see if you like it. We'll announce the launch soon in the Discord.</p>
-      <h1>DodoForged Island 10x PvP, no wipes</h1>
-      <p class="lede">A PvP cluster for ARK: Survival Ascended, built so your tribe can grind, raid and keep what it forges. The Island is open for beta testing now, with more maps joining the cluster before launch.</p>
-      <ul class="chips">
-        <li>10x rates</li><li>PvP</li><li>No wipes</li><li>70 players</li><li>BattlEye on</li><li>No password</li>
+      <h1>DodoForged (DDF) ARK Ascended Server Cluster</h1>
+      <p class="lede">A 10x PvP, no-wipe cluster for ARK: Survival Ascended, built so your tribe can grind, raid and keep what it forges. Currently featuring these maps:</p>
+      <ul class="maps live" aria-label="Maps open now">
+        <li>The Island</li><li>Astraeos</li><li>Ragnarok</li><li>Genesis: Part 1</li><li>Extinction</li>
+      </ul>
+      <p class="maplabel">Coming later</p>
+      <ul class="maps later" aria-label="Maps coming later">
+        <li>Dragontopia</li><li>Scorched Earth</li><li>The Center</li><li>Aberration</li><li>Valguero</li><li>Lost Colony</li>
+      </ul>
+      <ul class="chips" aria-label="Cluster features">
+        <li>10x rates</li><li>PvP</li><li>No wipes</li><li>70 players per map</li><li>BattlEye on</li><li>15x breeding</li><li>2x crafting</li><li>2,500 stacks</li><li>Cross-map transfers</li><li>Tribes of 5</li><li>No alliances</li><li>Offline raid protection</li><li>Shop points every 15 min</li>
       </ul>
       <div class="btns">
         <a class="btn" href="#join">How to join</a>
@@ -149,7 +162,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     <h2>How to join</h2>
     <ol class="steps">
       <li><h3>Open ARK: Survival Ascended</h3><p>Choose Join Game, then the Unofficial tab.</p></li>
-      <li><h3>Search DodoForged</h3><p>Look for DodoForged Island 10x PVP No Wipe. There's no password.</p></li>
+      <li><h3>Search DodoForged</h3><p>Look for DodoForged and pick a map, like DodoForged Island 10x PVP No Wipe.</p></li>
       <li><h3>Let the mods load</h3><p>The server's mods download on their own the first time you join.</p></li>
       <li><h3>Claim your kits</h3><p>Press F1 in game to open the shop and grab your free starter kits.</p></li>
     </ol>
