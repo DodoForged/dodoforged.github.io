@@ -28,10 +28,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .orange{background:var(--acc);color:#1d0e02}
 .orange a{color:#1d0e02}
 nav{position:sticky;top:0;z-index:5;background:rgba(30,15,51,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav .wrap{max-width:none;display:flex;align-items:center;justify-content:center;gap:24px;padding:10px 16px}
 nav b img{vertical-align:-8px;margin-right:8px}nav b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px;white-space:nowrap}
 nav b span{color:var(--acc)}
-.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.scroll{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
 .scroll a:hover{background:var(--panel)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -81,7 +81,7 @@ td:last-child,th:last-child{text-align:right}
 .rule{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin-bottom:16px}
 .rule.ph{border-left-color:var(--line);color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1}nav .wrap{flex-wrap:wrap;gap:4px}.scroll{margin-left:0;width:100%}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1}nav .wrap{flex-wrap:wrap;gap:4px}.scroll{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}}
 @media(max-width:600px){table{font-size:14px}}
 </style>
 </head>
