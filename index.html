@@ -79,6 +79,7 @@ td:last-child,th:last-child{text-align:right}
 .rank.top{border-color:var(--acc)}
 .rank strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:40px;color:var(--acc);display:block;line-height:1}
 .rule{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin-bottom:16px}
+.rule .pen{display:block;margin-top:4px;font-size:14px;color:var(--mute)}.rule ul.hot{margin:8px 0 0;padding-left:20px;font-size:15px}.rule ul.hot li{margin:2px 0}
 .rule.ph{border-left-color:var(--line);color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1}nav .wrap{flex-wrap:wrap;gap:4px}.scroll{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}}
@@ -328,6 +329,7 @@ nav b a{color:inherit;text-decoration:none}
           <li>Mindwipe Tonics have no cooldown, so respec as often as you like</li>
           <li>Building+ structures are in</li>
           <li>Cheap crafts: Spyglass 15 fiber, Mindwipe 200 mejoberries, Cryogun 1 fiber</li>
+          <li>Turned off: rafts, chairs, benches, cages, climbing picks, flamethrower, battle rig, sleeping bags, neuter gun, platform carts, cryo hospital, trains, elevators and the stopwatch</li>
         </ul>
       </div>
     </div>
@@ -361,7 +363,9 @@ nav b a{color:inherit;text-decoration:none}
         <li>No wild Ichthyornis, Pelagornis, eels, Oasisaurs or Titanosaurs</li>
         <li>Titans spawn on Extinction, but they can never be used in a raid (rule P5)</li>
         <li>Bosses are 25% easier</li>
-        <li>Boss element rewards are 25% higher</li>
+        <li>Boss element rewards are doubled</li>
+        <li>Tamed dinos are capped at level 450</li>
+        <li>Velonasaurs deal 2.5x damage</li>
         <li>Astrocetus can't be bred, and Achatina can't be tamed</li>
         <li>New tames are named with their sex and stat points, like M H47 S36 F36 W40 M49</li>
         <li>New tames and claimed dinos start on passive and don't follow</li>
@@ -374,6 +378,7 @@ nav b a{color:inherit;text-decoration:none}
       <ul class="plain">
         <li>Decay at 0.625x, so metal lasts about 10 days unvisited</li>
         <li>Tames decay at the normal rate</li>
+        <li>Cannons deal 90% less damage, so they're not the easy way into a base</li>
         <li>Turret Filler: hold R, pick Turret Filler, then fill or empty turrets, turn them on or off, or set range and targeting</li>
         <li>It works on all turrets or just Auto, Heavy, Tek, Tesla or Blade Wasp turrets</li>
       </ul>
@@ -446,37 +451,50 @@ nav b a{color:inherit;text-decoration:none}
 <section class="band alt" id="rules">
   <div class="wrap">
     <h2>Rules</h2>
-    <p class="lede">Breaking a rule earns a strike. <strong>3 strikes is a ban</strong>, unless a rule says the punishment is harsher. Cheating can be an instant ban. Rules are numbered by section, so you can name the one you mean in a ticket.</p>
+    <p class="lede">Breaking a rule earns a strike. <strong>1st strike:</strong> warning. <strong>2nd strike:</strong> the structures, dinos or items involved are wiped. <strong>3rd strike:</strong> ban. Some rules skip straight to a harsher penalty, shown under each rule. Rules are numbered by section, so you can name the one you mean in a ticket.</p>
     <div class="grid">
       <div>
         <h3>General</h3>
-        <div class="rule"><strong>G1.</strong> Be decent in chat and voice. Trash talk about the game is fine; slurs, threats and harassment are not.</div>
-        <div class="rule"><strong>G2.</strong> No cheats, scripts or exploiting bugs. Found a bug? Report it in a ticket and you won't be punished for it.</div>
-        <div class="rule"><strong>G3.</strong> No meshing or building through or under the map.</div>
-        <div class="rule"><strong>G4.</strong> One account per person. No alt accounts for scouting or holding spots.</div>
+        <div class="rule"><strong>G1.</strong> Be decent in chat and voice. Trash talk about the game is fine; slurs, threats and harassment are not.<span class="pen">Penalty: Strike</span></div>
+        <div class="rule"><strong>G2.</strong> No cheats, scripts or exploiting bugs. Found a bug? Report it in a ticket and you won't be punished for it.<span class="pen">Penalty: Cheats or scripts: ban. Bug exploits: strike, and what you gained is wiped</span></div>
+        <div class="rule"><strong>G3.</strong> No meshing. Don't build in, through or under the map, and don't place turrets or structures so they shoot or reach through rocks or the ground.<span class="pen">Penalty: Structures wiped + strike</span></div>
+        <div class="rule"><strong>G4.</strong> One account per person. No alt accounts for scouting or holding spots.<span class="pen">Penalty: Alt account banned + strike</span></div>
         <div class="rule"><strong>G5.</strong> Staff decisions are final. Disagree? Open a ticket, don't argue in public chat.</div>
+        <div class="rule"><strong>G6.</strong> No trading real money for items, dinos, shop points or bases.<span class="pen">Penalty: Ban</span></div>
+        <div class="rule"><strong>G7.</strong> Don't lag or crash the server, for example with stacked dinos or mass spam.<span class="pen">Penalty: What caused it is wiped + strike. On purpose: ban</span></div>
       </div>
       <div>
         <h3>Tribes</h3>
-        <div class="rule"><strong>T1.</strong> Tribe size: max <strong>5</strong> players.</div>
-        <div class="rule"><strong>T2.</strong> <strong>No alliances.</strong> This is a PvP cluster. Tribes can be friendly, but formal alliances aren't allowed.</div>
-        <div class="rule"><strong>T3.</strong> Each tribe gets <strong>2 bases</strong>. A third base will be reported and handled with strikes.</div>
+        <div class="rule"><strong>T1.</strong> Tribe size: max <strong>5</strong> players.<span class="pen">Penalty: Strike</span></div>
+        <div class="rule"><strong>T2.</strong> <strong>No alliances.</strong> This is a PvP cluster. Tribes can be friendly, but formal alliances aren't allowed.<span class="pen">Penalty: Strike for every tribe involved</span></div>
+        <div class="rule"><strong>T3.</strong> Each tribe gets <strong>2 bases</strong>.<span class="pen">Penalty: Extra base wiped + strike</span></div>
       </div>
       <div>
         <h3>Building</h3>
-        <div class="rule"><strong>B1.</strong> Base spam: up to <strong>50 foundations</strong> out from your shield.</div>
-        <div class="rule"><strong>B2.</strong> Turret towers: up to <strong>50 more</strong> beyond that.</div>
-        <div class="rule"><strong>B3.</strong> Outposts: max <strong>9x9</strong> with up to <strong>25 turrets</strong>.</div>
+        <div class="rule"><strong>B1.</strong> Base spam: up to <strong>50 foundations</strong> out from your Lethal shield.<span class="pen">Penalty: Extra spam wiped + strike</span></div>
+        <div class="rule"><strong>B2.</strong> Turret towers: up to <strong>50 more</strong> beyond that.<span class="pen">Penalty: Extra towers wiped + strike</span></div>
+        <div class="rule"><strong>B3.</strong> Farming outposts: <strong>1 per map</strong> per tribe, max <strong>9x9</strong> with up to <strong>25 turrets</strong>.<span class="pen">Penalty: Extra outposts or turrets wiped + strike</span></div>
         <div class="rule"><strong>B4.</strong> Caves can be shielded.</div>
-        <div class="rule"><strong>B5.</strong> No pillar or foundation spam that blocks caves, resources, obelisks or spawns.</div>
+        <div class="rule"><strong>B5.</strong> No pillar or foundation spam that blocks caves, resources, obelisks or spawns.<span class="pen">Penalty: Spam wiped + strike</span></div>
+        <div class="rule"><strong>B6.</strong> No building at hot spots. On every map that means obelisks and boss terminals, player spawn areas, artifact and boss caves, OSD drop zones, egg nests, and mission or city terminals. Maps on hold or coming later follow the same list.<ul class="hot"><li><strong>The Island:</strong> the red, green and blue obelisks, every artifact cave, and Forge Hollow in The Redwood Peaks</li><li><strong>Astraeos:</strong> the obelisks, boss terminals and artifact caves</li><li><strong>Genesis: Part 1:</strong> every mission terminal and the boss terminal</li><li><strong>Extinction:</strong> the OSD drop zones and the city terminals</li><li><strong>Dragontopia:</strong> the obelisks, boss terminals and egg nests</li></ul><span class="pen">Penalty: Structures wiped + strike</span></div>
+        <div class="rule"><strong>B7.</strong> Every base must be walk-in and raidable. Crouch entrances are fine, but getting in can't take tricks, glitches or a special dino.<span class="pen">Penalty: Strike, and the base is wiped if it isn't fixed</span></div>
+        <div class="rule"><strong>B8.</strong> No turrets, tek forcefields, gates or walls out in the open world. Beds, taming traps and teleporters are fine. Temporary turrets for farming or taming are allowed, but take them down within <strong>24 hours</strong>.<span class="pen">Penalty: Removed + strike</span></div>
+        <div class="rule"><strong>B9.</strong> Your Lethal shield (ORP) only goes at your bases. Never at a farming outpost, a forward raid base or out in the open world.<span class="pen">Penalty: Shield removed + strike</span></div>
+        <div class="rule"><strong>B10.</strong> Platform saddles and rafts need at least <strong>2 open sides</strong>. No fully boxed-in platforms.<span class="pen">Penalty: Removed + strike</span></div>
+        <div class="rule"><strong>B11.</strong> No stacking more than <strong>2</strong> vaults, pillars or dinos inside each other.<span class="pen">Penalty: Wiped + strike</span></div>
       </div>
       <div>
         <h3>PvP</h3>
-        <div class="rule"><strong>P1.</strong> Launch week has no New Player Protection. After that, new players get 7 days of protection. Don't abuse it to stage raids.</div>
+        <div class="rule"><strong>P1.</strong> Launch week has no New Player Protection. After that, new players get 7 days of protection. Don't abuse it to stage raids.<span class="pen">Penalty: Strike</span></div>
         <div class="rule"><strong>P2.</strong> Offline raiding is allowed.</div>
-        <div class="rule"><strong>P3.</strong> No caging or trapping players for more than 10 minutes.</div>
-        <div class="rule"><strong>P4.</strong> No raiding in the 10 minutes after a server restart.</div>
-        <div class="rule"><strong>P5.</strong> Titans can't be used in raiding at all. No exceptions: using a titan in a raid is an <strong>immediate 10-day ban</strong>.</div>
+        <div class="rule"><strong>P3.</strong> No caging or trapping players for more than 10 minutes.<span class="pen">Penalty: Strike</span></div>
+        <div class="rule"><strong>P4.</strong> No raiding in the 10 minutes after a server restart.<span class="pen">Penalty: Strike</span></div>
+        <div class="rule"><strong>P5.</strong> Titans can't be used in raiding at all. No exceptions.<span class="pen">Penalty: Immediate 10-day ban</span></div>
+        <div class="rule"><strong>P6.</strong> Raids are one tribe against one tribe. Two tribes can't team up on a raid or a defense.<span class="pen">Penalty: Strike for every tribe involved</span></div>
+        <div class="rule"><strong>P7.</strong> No popcorning loot during an active raid.<span class="pen">Penalty: Strike</span></div>
+        <div class="rule"><strong>P8.</strong> No selling, giving away or handing over a base while it's being raided.<span class="pen">Penalty: Strike, and the handover is undone</span></div>
+        <div class="rule"><strong>P9.</strong> Get in by breaking structures or through real openings. No getting in through gaps in the mesh, clipping or bugs.<span class="pen">Penalty: Strike, and anything taken is wiped</span></div>
+        <div class="rule"><strong>P10.</strong> Body blocking: max <strong>10 dinos</strong> at any one choke point.<span class="pen">Penalty: Extra dinos removed + strike</span></div>
       </div>
       <div>
         <h3>Reports</h3>
