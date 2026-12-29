@@ -85,6 +85,23 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:14px}}
 .totop{position:fixed;right:18px;bottom:18px;z-index:6;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#1d0e02;text-decoration:none;font-size:26px;font-weight:700;box-shadow:0 6px 16px rgba(10,4,20,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.totop.show{opacity:1;visibility:visible}.totop:hover{filter:brightness(1.08)}
 nav b a{color:inherit;text-decoration:none}
+.srv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.srv-head h2{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:14px}.srv-head h2 b{color:var(--acc);font-weight:400}
+.srv-pop{font-family:Archivo,sans-serif;font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--acc);color:var(--acc)}
+.srv-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.srv-next{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.srv-filter{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:2px}
+.srv-filter button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:transparent;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.srv-filter button[aria-pressed="true"]{background:var(--acc);color:#1d0e02}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.srv{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.srv .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#e2483d;box-shadow:0 0 0 3px rgba(226,72,61,.2)}
+.srv.on .dot{background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.22)}
+.srv.soon{background:transparent;border-style:dashed}.srv.soon .dot,.srv.unk .dot{background:var(--mute);box-shadow:none;opacity:.6}
+.srv .nm{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srv .pl{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.srv.on .pl{color:var(--acc);border-color:var(--acc)}
+.srv-note{margin:14px 0 0}
 </style>
 </head>
 <body id="top">
@@ -94,6 +111,7 @@ nav b a{color:inherit;text-decoration:none}
     <b><a href="#top" aria-label="Back to top"><img src="logo-64.png" alt="" width="32" height="32">Dodo<span>Forged</span></a></b>
     <div class="scroll">
       <a href="#join">Join</a>
+      <a href="#servers">Servers</a>
       <a href="#forge-hollow">Custom Bases</a>
       <a href="#settings">Settings</a>
       <a href="#protection">Protection</a>
@@ -170,6 +188,69 @@ nav b a{color:inherit;text-decoration:none}
     </ol>
   </div>
 </section>
+
+<section class="band" id="servers">
+  <div class="wrap">
+    <p class="maplabel" style="color:var(--acc)">Live server status</p>
+    <div class="srv-head">
+      <h2><span><b id="srv-count">5</b> Servers</span> <span class="srv-pop" id="srv-pop">Checking players…</span></h2>
+      <div class="srv-ctl">
+        <span class="srv-next" id="srv-next" aria-live="off">Loading…</span>
+        <div class="srv-filter" role="group" aria-label="Show servers">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="on" aria-pressed="false">Online</button>
+          <button type="button" data-f="off" aria-pressed="false">Offline</button>
+        </div>
+      </div>
+    </div>
+    <ul class="srv-grid" id="srv-grid" aria-label="DodoForged servers"></ul>
+    <p class="note srv-note" id="srv-note">Status comes from our servers every few minutes. Search DodoForged in the Unofficial tab to join any map that's online.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var FEED="https://raw.githubusercontent.com/DodoForged/dodoforged.github.io/status/servers.json";
+  var EVERY=60, STALE=15*60*1000;
+  var BASE=[["The Island","active"],["Astraeos","active"],["Genesis: Part 1","active"],["Extinction","active"],["Dragontopia","active"],["Ragnarok","held"],["Scorched Earth","held"],["The Center","held"],["Aberration","held"],["Valguero","held"],["Lost Colony","held"]];
+  var grid=document.getElementById("srv-grid"),cnt=document.getElementById("srv-count"),pop=document.getElementById("srv-pop"),nxt=document.getElementById("srv-next"),note=document.getElementById("srv-note");
+  var filt="all",left=0,data=null,ok=false;
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function list(){
+    var fresh=ok&&data&&data.updated&&(Date.now()-Date.parse(data.updated)<STALE);
+    var byMap={};if(ok&&data&&data.servers)data.servers.forEach(function(s){if(s&&s.map)byMap[s.map]=s});
+    var maps=ok&&data&&data.servers&&data.servers.length?data.servers.map(function(s){return[s.map,s.held?"held":"active"]}):BASE;
+    return maps.map(function(m){
+      var s=byMap[m[0]]||{},held=m[1]==="held";
+      var st=held?"soon":!ok?"unk":(fresh&&s.online?"on":"off");
+      return{map:m[0],st:st,players:st==="on"?Math.max(0,parseInt(s.players,10)||0):0};
+    });
+  }
+  function ago(t){var m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?"just now":m===1?"1 minute ago":m<120?m+" minutes ago":Math.round(m/60)+" hours ago"}
+  function draw(){
+    var rows=list(),active=rows.filter(function(r){return r.st!=="soon"}),on=rows.filter(function(r){return r.st==="on"});
+    var total=on.reduce(function(a,r){return a+r.players},0);
+    cnt.textContent=active.length;
+    pop.textContent=ok?(total===1?"1 player online":total+" players online"):"Live status unavailable";
+    var show=rows.filter(function(r){return filt==="all"||(filt==="on"?r.st==="on":r.st!=="on")});
+    grid.innerHTML=show.length?show.map(function(r){
+      var tag=r.st==="on"?(r.players===1?"1 player":r.players+" players"):r.st==="soon"?"Coming later":r.st==="unk"?"Status unknown":"Offline";
+      return'<li class="srv '+r.st+'"><span class="dot" aria-hidden="true"></span><span class="nm" title="DodoForged '+esc(r.map)+' 10x PVP No Wipe">'+esc(r.map)+'</span><span class="pl">'+tag+'</span></li>';
+    }).join(""):'<li class="note">No servers match this filter right now.</li>';
+    if(ok&&data&&data.updated){
+      var stale=Date.now()-Date.parse(data.updated)>=STALE;
+      note.textContent=(stale?"Our status check last reported "+ago(data.updated)+", so maps show offline until it reports again. ":"Last checked "+ago(data.updated)+". ")+"Search DodoForged in the Unofficial tab to join any map that's online.";
+    }else if(!ok){note.textContent="Live status isn't available right now. Search DodoForged in the Unofficial tab to see which maps are up."}
+  }
+  function load(){
+    nxt.textContent="Updating…";
+    fetch(FEED+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;ok=true}).catch(function(){ok=!!data}).then(function(){draw();left=EVERY;tick()});
+  }
+  function tick(){nxt.textContent="Next update in "+left+"s"}
+  setInterval(function(){if(left>0){left--;if(left===0)load();else tick()}},1000);
+  document.querySelectorAll(".srv-filter button").forEach(function(b){b.addEventListener("click",function(){filt=b.getAttribute("data-f");document.querySelectorAll(".srv-filter button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw()})});
+  draw();load();
+})();
+</script>
 
 <section class="band alt" id="dragontopia">
   <div class="wrap">
