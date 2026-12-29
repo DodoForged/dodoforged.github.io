@@ -94,8 +94,12 @@ nav b a{color:inherit;text-decoration:none}
 .srv-filter{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:2px}
 .srv-filter button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:transparent;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
 .srv-filter button[aria-pressed="true"]{background:var(--acc);color:#1d0e02}
-.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.srv{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.srv{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.srv .top,.srv .bot{display:flex;align-items:center;gap:10px}
+.srv .sn{flex:1;user-select:all;-webkit-user-select:all;font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srv .cp{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px}
+.srv .cp:hover{border-color:var(--acc);color:var(--acc)}.srv .cp.done{background:var(--acc);border-color:var(--acc);color:#1d0e02}
 .srv .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#e2483d;box-shadow:0 0 0 3px rgba(226,72,61,.2)}
 .srv.on .dot{background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.22)}
 .srv.soon{background:transparent;border-style:dashed}.srv.soon .dot,.srv.unk .dot{background:var(--mute);box-shadow:none;opacity:.6}
@@ -218,7 +222,8 @@ nav b a{color:inherit;text-decoration:none}
     return maps.map(function(m){
       var s=byMap[m[0]]||{},held=m[1]==="held";
       var st=held?"soon":!ok?"unk":(fresh&&s.online?"on":"off");
-      return{map:m[0],st:st,players:st==="on"?Math.max(0,parseInt(s.players,10)||0):0};
+      var nm=typeof s.name==="string"&&s.name.trim()?s.name.trim().slice(0,90):"";
+      return{map:m[0],st:st,name:nm,max:Math.max(1,parseInt(s.max,10)||70),players:st==="on"?Math.max(0,parseInt(s.players,10)||0):0};
     });
   }
   function ago(t){var m=Math.round((Date.now()-Date.parse(t))/60000);return m<1?"just now":m===1?"1 minute ago":m<120?m+" minutes ago":Math.round(m/60)+" hours ago"}
@@ -229,12 +234,15 @@ nav b a{color:inherit;text-decoration:none}
     pop.textContent=ok?(total===1?"1 player online":total+" players online"):"Live status unavailable";
     var show=rows.filter(function(r){return filt==="all"||(filt==="on"?r.st==="on":r.st!=="on")});
     grid.innerHTML=show.length?show.map(function(r){
-      var tag=r.st==="on"?(r.players===1?"1 player":r.players+" players"):r.st==="soon"?"Coming later":r.st==="unk"?"Status unknown":"Offline";
-      return'<li class="srv '+r.st+'"><span class="dot" aria-hidden="true"></span><span class="nm" title="DodoForged '+esc(r.map)+' 10x PVP No Wipe">'+esc(r.map)+'</span><span class="pl">'+tag+'</span></li>';
+      var tag=r.st==="on"?r.players+"/"+r.max:r.st==="soon"?"Coming later":r.st==="unk"?"Status unknown":"Offline";
+      var aria=r.st==="on"?' aria-label="'+r.players+' of '+r.max+' players"':'';
+      var copy=r.name||"DodoForged";
+      var bot=r.st==="soon"?"":'<div class="bot"><span class="sn" title="'+esc(copy)+'">'+esc(copy)+'</span><button type="button" class="cp" data-copy="'+esc(copy)+'" aria-label="Copy '+esc(copy)+' to search in game">'+(r.name?"Copy name":"Copy search")+'</button></div>';
+      return'<li class="srv '+r.st+'"><div class="top"><span class="dot" aria-hidden="true"></span><span class="nm">'+esc(r.map)+'</span><span class="pl"'+aria+'>'+tag+'</span></div>'+bot+'</li>';
     }).join(""):'<li class="note">No servers match this filter right now.</li>';
     if(ok&&data&&data.updated){
       var stale=Date.now()-Date.parse(data.updated)>=STALE;
-      note.textContent=(stale?"Our status check last reported "+ago(data.updated)+", so maps show offline until it reports again. ":"Last checked "+ago(data.updated)+". ")+"Search DodoForged in the Unofficial tab to join any map that's online.";
+      note.textContent=(stale?"Our status check last reported "+ago(data.updated)+", so maps show offline until it reports again. ":"Last checked "+ago(data.updated)+". ")+"Copy a server's name and paste it into the search on the Unofficial tab to find it.";
     }else if(!ok){note.textContent="Live status isn't available right now. Search DodoForged in the Unofficial tab to see which maps are up."}
   }
   function load(){
@@ -244,6 +252,15 @@ nav b a{color:inherit;text-decoration:none}
   function tick(){nxt.textContent="Next update in "+left+"s"}
   setInterval(function(){if(left>0){left--;if(left===0)load();else tick()}},1000);
   document.querySelectorAll(".srv-filter button").forEach(function(b){b.addEventListener("click",function(){filt=b.getAttribute("data-f");document.querySelectorAll(".srv-filter button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw()})});
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(ok,no){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?ok():no()}catch(e){no()}document.body.removeChild(a)});
+  }
+  grid.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest(".cp");if(!b)return;
+    var label=b.textContent;
+    copyText(b.getAttribute("data-copy")).then(function(){b.textContent="Copied";b.classList.add("done")},function(){b.textContent="Copy failed"}).then(function(){setTimeout(function(){b.textContent=label;b.classList.remove("done")},2000)});
+  });
   draw();load();
 })();
 </script>
