@@ -115,6 +115,21 @@ nav b a{color:inherit;text-decoration:none}
 @media(max-width:820px){.srv{grid-template-columns:12px minmax(0,1fr) auto;grid-template-areas:"dot nm meter" ". sn cp";row-gap:8px;padding:12px 16px}.srv .meter{min-width:120px}.srv .sn{white-space:normal;overflow-wrap:anywhere;font-size:12px}}
 .srv-note{margin:14px 0 0}
 .srvlink{margin:0 0 22px}.srvlink a{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}.srvlink a:hover{border-bottom-color:var(--acc)}.srvlink span{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.22)}
+[hidden]{display:none!important}
+.lb-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.lb-head h2{margin:0}.lb-head h2 b{color:var(--acc);font-weight:400}
+.lb-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.lb-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lb-panel table{font-size:15px}.lb-panel th,.lb-panel td{padding:10px 14px;white-space:nowrap}.lb-panel td.nm{white-space:normal;overflow-wrap:anywhere}
+.lb-panel th.n,.lb-panel td.n{text-align:right}.lb-panel tr:last-child td{border-bottom:0}.lb-panel tbody tr:nth-child(even){background:rgba(30,15,51,.35)}
+.lb-panel td.rk{width:44px;font-family:"Archivo Black",sans-serif;color:var(--mute)}.lb-panel tr.top td.rk{color:var(--acc)}
+.lb-panel td .tr{display:block;font-size:13px;color:var(--mute)}
+.lb-panel td.sc{font-weight:700;color:var(--acc)}
+.lb-panel .empty{padding:16px 20px;color:var(--mute)}
+.lb-feed{margin:0;padding:0;list-style:none}.lb-feed li{padding:11px 16px;border-top:1px solid var(--line);font-size:15px}.lb-feed li:first-child{border-top:0}
+.lb-feed b{color:var(--ink)}.lb-feed .tm{display:block;font-size:13px;color:var(--mute)}
+.lb-cap{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:900px){.lb-cols{grid-template-columns:minmax(0,1fr)}.lb-panel .hide-s{display:none}}
 </style>
 </head>
 <body id="top">
@@ -125,6 +140,7 @@ nav b a{color:inherit;text-decoration:none}
     <div class="scroll">
       <a href="#join">Join</a>
       <a href="#servers">Servers</a>
+      <a href="#leaderboard" id="lb-nav" hidden>Leaderboard</a>
       <a href="#event">Event</a>
       <a href="#beta">Beta Testers</a>
       <a href="#forge-hollow">Custom Bases</a>
@@ -319,6 +335,83 @@ nav b a{color:inherit;text-decoration:none}
     copyText(b.getAttribute("data-copy")).then(function(){b.textContent="Copied";b.classList.add("done")},function(){b.textContent="Copy failed"}).then(function(){setTimeout(function(){b.textContent=label;b.classList.remove("done")},2000)});
   });
   draw();load();
+})();
+</script>
+
+<section class="band alt" id="leaderboard" hidden>
+  <div class="wrap">
+    <p class="maplabel" style="color:var(--acc)">PvP leaderboard</p>
+    <div class="lb-head">
+      <h2><span id="lb-title">Season <b id="lb-season">1</b> rankings</span></h2>
+      <div class="srv-ctl">
+        <div class="srv-filter" role="group" aria-label="Show rankings for">
+          <button type="button" data-v="players" aria-pressed="true">Players</button>
+          <button type="button" data-v="tribes" aria-pressed="false">Tribes</button>
+        </div>
+      </div>
+    </div>
+    <div class="lb-cols">
+      <div class="lb-panel" id="lb-table"></div>
+      <div class="lb-panel">
+        <p class="lb-cap">Latest kills</p>
+        <ul class="lb-feed" id="lb-feed"></ul>
+      </div>
+    </div>
+    <p class="note srv-note" id="lb-note">Kills, raids and dino kills on every DodoForged map count toward one cluster ranking. Type /top, /tribetop, /myrank or /mytribe in game chat to see yours.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var FEED="https://raw.githubusercontent.com/DodoForged/dodoforged.github.io/status/leaderboard.json";
+  var EVERY=5*60*1000, SHOW=15;
+  var sec=document.getElementById("leaderboard"),nav=document.getElementById("lb-nav"),tbl=document.getElementById("lb-table"),feed=document.getElementById("lb-feed"),note=document.getElementById("lb-note"),season=document.getElementById("lb-season");
+  var view="players",data=null;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function num(v){v=Number(v);return isFinite(v)?v:0}
+  function kd(v){return num(v).toFixed(2)}
+  function ago(t){var m=Math.round((Date.now()-Date.parse(t))/60000);return !isFinite(m)?"":m<1?"just now":m===1?"1 minute ago":m<120?m+" minutes ago":m<2880?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"}
+  function rows(list,cols){
+    list=(Array.isArray(list)?list:[]).slice(0,SHOW);
+    if(!list.length)return'<p class="empty">No ranked '+view+' yet this season.</p>';
+    return'<table><thead><tr><th>#</th>'+cols.map(function(c){return'<th class="'+(c[2]||"")+'">'+c[0]+'</th>'}).join("")+'</tr></thead><tbody>'+list.map(function(r,i){
+      var rk=num(r.rank)||i+1;
+      return'<tr class="'+(rk<=3?"top":"")+'"><td class="rk">'+rk+'</td>'+cols.map(function(c){return'<td class="'+(c[2]||"")+'">'+c[1](r)+'</td>'}).join("")+'</tr>';
+    }).join("")+'</tbody></table>';
+  }
+  function draw(){
+    if(!data)return;
+    season.textContent=num(data.season)||1;
+    tbl.innerHTML=view==="players"?rows(data.players,[
+      ["Player",function(r){return esc(r.name)+(r.tribe?'<span class="tr">'+esc(r.tribe)+'</span>':'')},"nm"],
+      ["Score",function(r){return num(r.score)},"n sc"],
+      ["Kills",function(r){return num(r.kills)},"n"],
+      ["Deaths",function(r){return num(r.deaths)},"n hide-s"],
+      ["K/D",function(r){return kd(r.kd)},"n hide-s"],
+      ["Best streak",function(r){return num(r.best_streak)},"n hide-s"]
+    ]):rows(data.tribes,[
+      ["Tribe",function(r){return esc(r.name)+'<span class="tr">'+num(r.members)+(num(r.members)===1?" member":" members")+'</span>'},"nm"],
+      ["Score",function(r){return num(r.score)},"n sc"],
+      ["Kills",function(r){return num(r.kills)},"n"],
+      ["Deaths",function(r){return num(r.deaths)},"n hide-s"],
+      ["Structures",function(r){return num(r.structures)},"n hide-s"]
+    ]);
+    var rec=Array.isArray(data.recent)?data.recent.slice(0,10):[];
+    feed.innerHTML=rec.length?rec.map(function(k){
+      var kt=k.killer_tribe?" ("+esc(k.killer_tribe)+")":"",vt=k.victim_tribe?" ("+esc(k.victim_tribe)+")":"";
+      return'<li><b>'+esc(k.killer)+'</b>'+kt+(k.sleeper?" killed sleeping ":" killed ")+'<b>'+esc(k.victim)+'</b>'+vt+'<span class="tm">'+esc(k.map)+(k.time?" · "+ago(k.time):"")+'</span></li>';
+    }).join(""):'<li>No kills counted yet this season.</li>';
+    if(data.updated)note.textContent="Updated "+ago(data.updated)+". Kills, raids and dino kills on every DodoForged map count toward one cluster ranking. Type /top, /tribetop, /myrank or /mytribe in game chat to see yours.";
+  }
+  function load(){
+    fetch(FEED+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      if(!j||!Array.isArray(j.players))throw 0;
+      data=j;sec.hidden=false;nav.hidden=false;draw();
+    }).catch(function(){});
+  }
+  sec.querySelectorAll(".srv-filter button").forEach(function(b){b.addEventListener("click",function(){view=b.getAttribute("data-v");sec.querySelectorAll(".srv-filter button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw()})});
+  setInterval(function(){draw()},60000);
+  setInterval(load,EVERY);
+  load();
 })();
 </script>
 
